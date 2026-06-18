@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>New Narratives — New writing from young voices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#f3f1e8;
+    --paper-2:#ece9dd;
+    --ink:#1b1a2e;
+    --accent:#4b3fe4;
+    --accent-soft:#e7e3fb;
+    --line:#d6d1c1;
+    --muted:#6c6a5c;
+    --brown:#c89a6a;
+    --brown-ink:#5e3d22;
+    --measure:62ch;
+    --desk:#6e4326;
+    --pad:clamp(22px,5vw,56px);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--desk);color:var(--ink);font-family:"Newsreader",Georgia,serif;font-size:19px;line-height:1.65;-webkit-font-smoothing:antialiased;}
+  .sheet{max-width:1000px;margin:0 auto;min-height:100vh;background:var(--paper);box-shadow:0 0 80px rgba(0,0,0,.28);}
+  ::selection{background:var(--accent);color:var(--paper);}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  .eyebrow{font-family:ui-sans-serif,system-ui,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:.7rem;font-weight:600;color:var(--muted);}
+  .ink-u{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='10' viewBox='0 0 120 10'%3E%3Cpath d='M2 6 C 22 2, 40 9, 60 5 S 100 2, 118 6' fill='none' stroke='%234b3fe4' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left bottom;background-size:100% .5em;padding-bottom:.12em;}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad);background:color-mix(in srgb, var(--paper) 86%, transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Fraunces",serif;font-weight:600;font-size:1.15rem;letter-spacing:-.01em;text-decoration:none;}
+  .mark{width:30px;height:30px;flex:none;display:block;}
+  .mark .ring{stroke:var(--accent);}
+  .mark .mono{stroke:var(--ink);}
+  .hero .mark{width:54px;height:54px;margin-bottom:26px;}
+  .hero .mark .ring,.hero .mark .mono{stroke:var(--ink);}
+  .nav-links{display:flex;gap:28px;align-items:center;}
+  .nav-links a{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.82rem;font-weight:500;letter-spacing:.02em;text-decoration:none;color:var(--ink);padding:6px 2px;border-bottom:2px solid transparent;transition:border-color .2s,color .2s;}
+  .nav-links a:hover{color:var(--accent);}
+  .nav-links a.active{border-bottom-color:var(--accent);}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-family:ui-sans-serif,system-ui,sans-serif;font-size:.85rem;cursor:pointer;color:var(--ink);}
+
+  main{padding:0 var(--pad) 120px;}
+  .view{display:none;animation:fade .4s ease;}
+  .view.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  /* home / title banner */
+  .hero{margin:0 calc(-1*var(--pad));padding:11vh var(--pad) 9vh;background:var(--brown);color:var(--ink);}
+  .hero h1{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(3rem,11vw,7rem);line-height:.95;letter-spacing:-.03em;margin:.2em 0 .35em;}
+  .hero .lede{font-style:italic;font-size:clamp(1.2rem,3.2vw,1.7rem);max-width:34ch;margin:0 0 1.6em;}
+  .hero .eyebrow,.hero .credit{color:var(--brown-ink);}
+  .credit{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.9rem;letter-spacing:.02em;}
+  .credit b{color:var(--ink);font-weight:600;}
+  .note{max-width:var(--measure);margin:6vh 0;}
+  .note h2{font-family:"Fraunces",serif;font-weight:500;font-size:1.9rem;margin:0 0 .5em;}
+  .note .welcome-lede,.prose .welcome-lede{font-family:"Fraunces",serif;font-style:italic;font-size:1.4rem;line-height:1.4;color:var(--brown-ink);margin:0 0 1.1em;}
+  .note p{margin:0 0 1em;}
+  .contents{margin-top:7vh;}
+  .contents h2{font-family:"Fraunces",serif;font-weight:500;font-size:1.5rem;margin:0 0 .2em;}
+  .toc{list-style:none;padding:0;margin:1.2em 0 0;max-width:780px;}
+  .toc li{border-top:1px solid var(--line);}
+  .toc li:last-child{border-bottom:1px solid var(--line);}
+  .toc a{display:flex;align-items:baseline;gap:18px;padding:18px 4px;text-decoration:none;transition:background .2s,padding-left .2s;}
+  .toc a:hover{background:var(--accent-soft);padding-left:14px;}
+  .toc .num{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--accent);font-weight:600;min-width:2.2em;}
+  .toc .ttl{font-family:"Fraunces",serif;font-size:1.3rem;font-weight:500;flex:1;}
+  .toc .by{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.82rem;color:var(--muted);white-space:nowrap;}
+
+  /* page banner */
+  .page-head{margin:0 calc(-1*var(--pad)) 5vh;padding:8vh var(--pad) 4vh;background:var(--brown);color:var(--ink);}
+  .page-head h1{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1;letter-spacing:-.02em;margin:.25em 0 .4em;}
+  .page-head p{max-width:var(--measure);margin:0;color:var(--brown-ink);}
+  .page-head .eyebrow{color:var(--brown-ink);}
+
+  /* writers + pieces */
+  .lead{max-width:var(--measure);font-size:1.15rem;margin:4vh 0 2vh;}
+  .entry{max-width:760px;padding:6vh 0;border-bottom:1px solid var(--line);}
+  .entry-head{display:flex;align-items:center;gap:18px;margin-bottom:1.6em;}
+  .entry-head .avatar{width:56px;height:56px;font-size:1.35rem;margin:0;flex:none;}
+  .entry-head h2{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(1.8rem,5vw,2.6rem);margin:0;letter-spacing:-.02em;line-height:1;}
+  .entry .intro{font-style:italic;color:var(--muted);margin:0 0 2em;max-width:60ch;}
+  .piece{padding-left:26px;border-left:2px solid var(--accent);}
+  .piece + .piece{margin-top:4em;}
+  .piece .ptitle{font-family:"Fraunces",serif;font-size:1.3rem;font-weight:500;margin:0 0 1em;}
+  .piece .kind{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;display:block;margin-bottom:.5em;}
+  .ln{margin:0;}
+  .gap{height:1.05em;}
+  .piece p{margin:0 0 1.1em;}
+  .piece p:last-of-type{margin-bottom:0;}
+  .open{display:inline-flex;gap:8px;align-items:center;font-family:ui-sans-serif,system-ui,sans-serif;font-size:.82rem;color:var(--accent);text-decoration:none;margin-top:1.6em;transition:gap .2s;}
+  .open:hover{gap:13px;}
+
+  .avatar{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-size:1.6rem;color:var(--paper);background:var(--accent);overflow:hidden;}
+  .avatar img{width:100%;height:100%;object-fit:cover;}
+
+  /* single piece page */
+  .back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:ui-sans-serif,system-ui,sans-serif;font-size:.85rem;color:var(--muted);margin:6vh 0 0;transition:color .2s,gap .2s;}
+  .back:hover{color:var(--accent);gap:12px;}
+  .article{max-width:720px;margin:3vh 0 0;padding-left:34px;border-left:2px solid var(--line);position:relative;}
+  .article::before{content:"";position:absolute;left:-2px;top:0;width:2px;height:84px;background:var(--accent);}
+  .article .kicker{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;}
+  .article h1{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.04;letter-spacing:-.02em;margin:.3em 0 .15em;}
+  .article .byline{font-style:italic;color:var(--muted);margin:0 0 2em;font-size:1.05rem;}
+  .article p{margin:0 0 1.2em;}
+  .article .end{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);letter-spacing:.1em;margin-top:2.5em;}
+
+  /* award */
+  .prose{max-width:var(--measure);}
+  .prose h2{font-family:"Fraunces",serif;font-weight:500;font-size:1.7rem;margin:2.2em 0 .4em;}
+  .prose h2:first-child{margin-top:0;}
+  .prose p{margin:0 0 1.1em;}
+  .facts{list-style:none;padding:0;margin:2.5em 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .facts li{background:var(--paper);padding:20px;}
+  .facts .big{font-family:"Fraunces",serif;font-size:1.8rem;font-weight:600;color:var(--accent);display:block;line-height:1;}
+  .facts .lab{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.78rem;color:var(--muted);margin-top:8px;display:block;}
+  .callout{border-left:3px solid var(--accent);background:var(--accent-soft);padding:18px 22px;border-radius:0 10px 10px 0;margin:2em 0;font-style:italic;}
+
+  footer{padding:40px var(--pad);border-top:1px solid var(--line);font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:3px;}
+
+  @media (max-width:680px){
+    body{font-size:18px;}
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px var(--pad) 18px;}
+    .nav-links.open{display:flex;}
+    .nav-links a{padding:12px 0;border-bottom:1px solid var(--line);}
+    .nav-links a.active{border-bottom-color:var(--line);color:var(--accent);}
+    .menu-btn{display:block;}
+    .toc a{flex-wrap:wrap;gap:6px 14px;}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <nav class="nav">
+    <a href="#/" class="brand" aria-label="New Narratives — home">
+      <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="ring" cx="50" cy="50" r="46" fill="none" stroke-width="4"/>
+        <g class="mono" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="29" y1="34" x2="29" y2="66"/><line x1="50" y1="34" x2="50" y2="66"/><line x1="71" y1="34" x2="71" y2="66"/>
+          <line x1="29" y1="34" x2="50" y2="66"/><line x1="50" y1="34" x2="71" y2="66"/>
+        </g>
+      </svg>
+      <span>New Narratives</span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <div class="nav-links" id="navlinks">
+      <a href="#/" data-route="">Home</a>
+      <a href="#/writers" data-route="writers">The Writers</a>
+      <a href="#/award" data-route="award">Gold Arts Award</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="view" id="home">
+      <div class="hero">
+        <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="ring" cx="50" cy="50" r="46" fill="none" stroke-width="4"/>
+          <g class="mono" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="29" y1="34" x2="29" y2="66"/><line x1="50" y1="34" x2="50" y2="66"/><line x1="71" y1="34" x2="71" y2="66"/>
+            <line x1="29" y1="34" x2="50" y2="66"/><line x1="50" y1="34" x2="71" y2="66"/>
+          </g>
+        </svg>
+        <p class="eyebrow">A young writers' anthology</p>
+        <h1>New Narratives</h1>
+        <p class="lede">New writing from young voices — gathered, edited and shared.</p>
+        <p class="credit">Led and edited by <b>[ Adesuwa Ehigie ]</b></p>
+      </div>
+      <div class="note">
+        <h2>Welcome</h2>
+        <p class="welcome-lede">Welcome to my Gold Arts Award creative writing project.</p>
+        <p>This website has been created to celebrate the power of creative writing and provide a space where ideas, stories, and different perspectives can be shared. Writing is more than putting words on a page, it is a way to express emotions, explore imagination, spark discussion, and connect with others.</p>
+        <p>As part of my Gold Arts Award, I developed and led this project to promote creative writing and encourage greater engagement with the arts. From planning the website and creating content to organising its structure and managing its development, I have taken the lead in bringing this project to life. Through this process, I have developed my skills as both a writer and a creative leader.</p>
+        <p>The aim of this website is to inspire creativity, showcase the value of writing as an art form, and provide visitors with opportunities to explore original content and creative ideas. Whether you are a writer, reader, or simply curious about the creative process, I hope you find something here that informs, inspires, or encourages you to start your own creative journey.</p>
+        <p>Thank you for visiting, and welcome to the project.</p>
+      </div>
+      <div class="contents">
+        <p class="eyebrow">Contents</p>
+        <h2>The writers &amp; their pieces</h2>
+        <ul class="toc" id="toc"></ul>
+      </div>
+    </section>
+
+    <section class="view" id="writers">
+      <div class="page-head">
+        <p class="eyebrow">The collection</p>
+        <h1>The Writers</h1>
+        <p>Meet the young writers behind the project — a short introduction to each, followed by their work.</p>
+      </div>
+      <div id="entries"></div>
+    </section>
+
+    <section class="view" id="piece">
+      <a href="#/writers" class="back">← Back to all writers</a>
+      <article class="article" id="article"></article>
+    </section>
+
+    <section class="view" id="award">
+      <div class="page-head">
+        <p class="eyebrow">About the qualification</p>
+        <h1>Gold Arts Award</h1>
+        <p>What it is, and how this project fits into it.</p>
+      </div>
+      <div class="prose">
+        <p class="welcome-lede">Welcome to this creative writing platform, developed as part of my Gold Arts Award project.</p>
+        <p>The Gold Arts Award is a <span class="ink-u">nationally recognised Level 3 qualification</span> that encourages young people to develop their artistic skills, explore the wider arts sector, and take on leadership roles within their chosen art form. As part of the award, participants create and lead a project that demonstrates creativity, research, planning, and engagement with others.</p>
+        <ul class="facts">
+          <li><span class="big">Level 3</span><span class="lab">Same standard as an A Level</span></li>
+          <li><span class="big">16</span><span class="lab">UCAS points toward university</span></li>
+          <li><span class="big">~150 hrs</span><span class="lab">Typical time to complete</span></li>
+          <li><span class="big">11–25</span><span class="lab">Open to these ages (designed for 16+)</span></li>
+        </ul>
+        <p>This website has been created to celebrate creative writing and provide a space for writers and readers to connect through stories, poetry, articles, and ideas. Creative writing allows people to express themselves, share experiences, explore imagination, and inspire meaningful conversations.</p>
+        <p>Through this project, I aim to encourage more people to engage with writing as an art form, discover new perspectives, and develop confidence in their own creative abilities. Whether you are an experienced writer or just beginning your creative journey, this website offers a place to explore, learn, and be inspired.</p>
+        <p>Thank you for visiting and supporting this Gold Arts Award project.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>New Narratives — a young writers' anthology · A Gold Arts Award leadership project</span>
+    <span>Words by the young writers named within</span>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   CONTENT — each writer has an intro and one or more pieces.
+   intro fields are left blank for you to fill in.
+   Set type to "poem" (keeps line breaks) or "prose" (paragraphs).
+   ============================================================ */
+
+const writers = [
+  {
+    name:"Eloise Mellors", initials:"E", photo:"", slug:"eloise-mellors",
+    intro:"[ A short introduction to Eloise. ]",
+    pieces:[
+      { title:"Thank You", kind:"Poem", type:"poem", slug:"thank-you", text:
+`Thank you for the joke
+since the day you made it, I haven't touched a coke.
+It started slowly; first breakfast, then lunch, then dinner,
+Yet even as I stripped them away, your words kept simmering.
+They eat at me, the guilt, day after day,
+though I cannot do the same.
+My mind whispers, our journey has only just begun put down the tray,
+a single bite enough to unleash a whirlwind of shame.
+Thank you for handing me the password to this delusion,
+this warped and hollow form of self-conclusion.
+Now I flick through magazines and the models smile back at me,
+the only casualty in my mind- which may never be fully set free.
+But the hunger never stills, so I reach for another pill, another sedative,
+my mind's quiet mission to destroy becomes competitive.
+I can't do this. I can't do this anymore
+the raging inside shakes me down to my core.
+So thank you for the glances,
+for "I bet she causes an earthquake when she dances."
+My mind and your voice have become one and the same
+
+you and your words have only ever dealt me pain.
+Thank you for the room at A&E,
+at least you got a joke out of me.
+Thank you for the half-hearted apology
+but don't bother. We both know you're not sorry.
+I am just like the girl before and the one after:
+hollowed out but smiling,
+smiling but unwell,
+unwell but three pounds lighter
+three pounds becoming everything,
+a currency accepted by this broken society.
+These are the stories of so many,
+unnoticed, unhelped, unseen by any.
+Wounds can be delivered differently
+invisible ones leave people suffering silently.
+Swords leave gashes, screaming, raw and red.
+Words do the same, sometimes the only evidence being
+what's left uneaten, what goes unsaid.
+As you would remember the damage of a blade,
+remember the damage that your words have made.` },
+      { title:"Moment of silence", kind:"Prose", type:"prose", slug:"moment-of-silence", text:
+`as I strolled off the suffocating coach. The Fresh Morning air of the lush Emerald countryside greeted me like a dear old friend. The wind, the odour of wet grass and the headstrong bite of the November cold vanished as a sea of non-existent poppies filled my mind. The gunmetal gravestones were a library of Lost stories each leaving you begging to find the rest of the pages. The guilt feeling cold over took me as I imagined what they went through marching through the unforgiving dirt wondering if they would live to see another day. The British graveyard was not a graveyard; it was a sea of Pride and every person was remembered, their Legacy Carved in stone. At the back of my mind there was a thought of how the person at the other side of the rifle was being treated by the Belgian countryside. The picturesque relic lured me in as the names on the gravestones glistened in the remains of the midday sun. I say names not people because the misleading stone slab screamed at the people behind the mask of a name, yet they didn't turn in their graves. For flowers, a comfort, a reminder someone still cares and remembers you are an awful painter but made an amazing batch of cookies on that hopeless rainy day. A memory is a piece of thread embroidered onto the tapestries that are our lives. A soldier is just a piece of the puzzle. A moment can change every moment of silence.` }
+    ]
+  },
+  {
+    name:"Francis Ford", initials:"F", photo:"", slug:"francis-ford",
+    intro:"[ A short introduction to Francis. ]",
+    pieces:[
+      { title:"The Lost Weekend", kind:"Poem", type:"poem", slug:"the-lost-weekend", text:
+`On Friday I put my school bag down,
+I went up to my room and wiped off my frown.
+End of the week, I'm relaxing and flowing
+But my calendar said 'GET WRITING A POEM!'
+
+So angst filled my body and dread filled my head,
+And I dropped to my knees and looked up and I said,
+'Why must I let all this outrage slide?'
+So then I fell to the floor and curled up and I cried.
+
+Then I dragged myself up and onto my desk,
+My eyes working nigh and my hands working less,
+My throat feeling dry, my soul at an end
+I pulled out some paper and picked up a pen.
+
+I dreamed of pleasures that seemed far away,
+And Good Friday did drift into drab Saturday,
+I looked in the mirror and my face was a mess,
+From spending a day just sat at my desk.
+
+I dreamed of my bed and my giant TV,
+I dreamed of the world and I longed to be free
+I dreamed of the treats I will not get to eat,
+I dreamed of anywhere than stuck to my seat.
+
+Then my soul windows fluttered and my heart skipped a beat,
+Sunday had come with not an ounce of good sleep.
+Half of my weekend spent glued to the chair,
+Why won't I die so I can end this despair?
+
+Again came Monday and God did I weep,
+About spending two days with no sign of sleep.
+While my scars may all fade and my sadness will end,
+Never will I forget my Lost Weekend.` }
+    ]
+  },
+  {
+    name:"Amitoj Dhaliwal", initials:"A", photo:"", slug:"amitoj-dhaliwal",
+    intro:"[ A short introduction to Amitoj. ]",
+    pieces:[
+      { title:"How does Priestley present the theme of social responsibility in the play?", kind:"Essay", type:"prose", slug:"social-responsibility", text:
+`Priestley presents the theme of social responsibility through the character of Inspector Goole who acts as a mouthpiece for Priestley's ideologies about Socialism. The inspector explores the need for social responsibility by exploring the unfair treatment of Eva Smith. This need for social responsibility is emphasised throughout the play as the Inspector demonstrates how corrupt society has become as he unravels the truth behind Eva Smith's death by interrogating the Birling Family.
+
+Mr Birling's capitalist ideologies are made apparent early in the play through the phrase "has to look after himself - and his family too, of course". The reflexive pronoun "himself" demonstrates a sign of self-focus in Mr Birling as his attention is centred on himself, resulting in less care for those around him. Mr Birling's afterthought "- and his family too" is established by the hyphen which highlights how Mr Birling puts himself before his family not only in his words but also in his life. The "of course" at the end of the phrase portrays Mr Birling's certainty in his statement and how he expects others to agree with him. However, the lack of recognition or validation of this statement from Eric and Gerald hints at the great disconnect from reality that Mr Birling has with not only the members of his household but also in society. Priestley uses Mr Birling as a symbol of capitalism and illustrates him negatively to present the dangers of a capitalist society.
+
+On the other hand, Priestley presents Inspector Goole as a symbol of socialism. This is demonstrated in the phrase "we are members of one body". The synecdoche compares society to a larger entity which is the "body", to indicate that the inspector doesn't believe in the division of social classes and instead that we are all equal. By describing society as a "body" the inspector demonstrates how we need to collectively take care of one another, if one part of the body is damaged then it won't be able to function as a whole. Therefore Priestley uses the inspector as a vehicle to present his own views regarding the need for social responsibility in society as the message behind the inspector's statement reveals how everyone is responsible for each other which is the foundational idea of socialism. The phrase also uses the inclusive pronoun "we", which displays the involvement of the Birling family in this ideal society to reinforce the idea of how everyone should be equal. Priestley also alludes to the Book of Genesis as "we who are many are one body" as stated in the Holy Communion. This implies that the inspector is speaking on God's behalf.
+
+Priestley contrasts Inspector Goole to Mr Birling as his foil to allow the inspector to be presented in a more favourable light. This is done as Mr Birling's reliability is destroyed by Priestley's use of dramatic irony. This is due to the play being published in 1945 but set in 1912, allowing the audience to view Mr Birling as unreliable due to his inaccuracy regarding the future. This is demonstrated in the phrase "unsinkable, absolutely unsinkable". Mr Birling uses repetition of the adjective "unsinkable" to display his certainty that nothing can stop the Titanic. This statement is emphasised more due to the adverb "absolutely" which reinforces how convinced he is. It may also suggest that Mr Birling symbolises the Titanic as the peak of capitalism therefore when he describes it as "unsinkable" he is referring to how capitalism will never die. This creates dramatic irony as the audience knows that the Titanic will sink which may cause them to view Mr Birling as someone who makes poor judgement on things at the beginning of the play. This could also create foreshadowing of the demise of capitalism once the inspector arrives, similar to how the Titanic sank once it collided with the iceberg.
+
+During the 2015 BBC version of 'An Inspector Calls', Edna interrupts Mr Birling's speech that a man has to look after himself individually. This may be to illustrate that the same ideology which Mr Birling states also affects others such as Edna, similar to how it affected Eva Smith's death proving that this belief causes a further divide between the social classes and is the main problem in a capitalist society. Both Edna and Eva Smith are trapped in the lower classes as they have no one to receive help from and this will continue for others who also are in the lower classes. This is reinforced by the inspector who states "there are millions and millions and millions of Eva Smiths and John Smiths". The name "Smith" has links to the working class as it originates from the word 'blacksmith'; it may suggest that Priestley does this to highlight that her identity is something that she can't escape due to being born with it. The name "John Smith" is used due to how common the name is to symbolise the universal suffering of the working class whilst the repetition of the same word "millions" mirrors the vast amount of people that face the same problems as each other.
+
+Priestley uses Eva Smith as a character who inflicts guilt upon the Birling family to provoke change and accept responsibility for their actions. The Inspector is used to emphasise the death of Eva Smith by describing the brutality of her death. This is stated in the following lines "died in misery and agony". The inspector uses dysphemism to cause the Birling family to feel great amounts of guilt. This is conveyed through the two graphic adjectives "misery and agony" to encourage the audience to empathise with Eva. Eva Smith's death is used by Priestley to reveal to the audience the injustice and inequality among the social classes as she symbolically represents the oppressed working class due to her identity never being revealed as an individual. By keeping her faceless the audience is encouraged to give her the face of whoever the audience may have personally impacted through individualist actions similar to the Birling Family. This allows the audience to question themselves regarding their actions and truly see the flaws of a capitalist society through their own perspectives, creating a deeper understanding of how detrimental it is for the Birlings to not take responsibility for their actions.
+
+Sheila Birling is the first person in the Birling family to realise the concept of shared responsibility. Although she contributed to Eva Smith's death, she accepts her actions and takes it upon herself to continue the inspector's message even after he has left. This is apparent in the phrase "I suppose we're all nice people now"; Sheila takes on the role of the inspector's proxy upon his departure by continuing to reject her parents' lack of remorse. The use of the rhetorical device complemented by her sarcastic tone conveys her disapproval of her parents. This displays that Sheila has changed in comparison to the beginning of the play as she separates herself from the same beliefs as her parents as the lack of potential crime conviction does not alleviate her from her immoral actions, unlike Mr Birling. Priestley presents Mr Birling as a static character because upon realising that Inspector Goole is not a real inspector, Mr Birling demonstrates how he hasn't changed since the start of the play as his reaction to this information is portrayed in the phrase "the whole thing's different now". Eva's suffering no longer matters to him since he is no longer at risk of legal prosecution nor is he socially accountable for her death. Mr Birling presents his lack of care towards social responsibility as he displays his happiness of the situation "( jovially )" therefore undermining the real circumstances of what had happened.
+
+The inspector warns the audience and the Birling family of the consequences they will face for neglecting their duty of social responsibility. This is illustrated in the phrase "in fire and blood and anguish". The inspector's message conveys the semantic field of punishment; the triptych is used to reinforce this as the "fire and blood and anguish" displays three different perspectives that the Birling family will face which all have negative connotations to suffering. Therefore the inspector conveys that society must change otherwise they will face the consequences. The inspector also implies that this may be a religious consequence due to the religious connotations of "fire" depicting hell which may suggest that the Birling family's punishment will be hell for not only neglecting their social responsibilities but also for not following the message of both socialism and Christianity to "love thy neighbour". Furthermore, the phrase also uses a polysyndetic list to convey a sense of endless pain which mirrors the eternal damnation of hell.
+
+To conclude everything that has been stated, Priestley presents the theme of social responsibility by highlighting the injustice and inequality which is ubiquitous in society and emphasises the need for it through the inspector spreading his socialist ideologies against the capitalist beliefs in the Birling Family, hoping for change to stop the suffering of others who are in the same position as Eva Smith. Throughout the play we see hope for the future of society as although the older generation rejects the idea of change, Sheila Birling accepts the idea of social responsibility and proves that society as a whole can change and adapt to a more socialist mindset.` }
+    ]
+  },
+  {
+    name:"Alex Gourlay", initials:"A", photo:"", slug:"alex-gourlay",
+    intro:"[ A short introduction to Alex. ]",
+    pieces:[
+      { title:"I love music.", kind:"Prose", type:"prose", slug:"i-love-music", text:
+`I love music. I could not exist without it in my life. I could give a million reasons why but since I only have these lines and you have important things to do, let me try and describe it to you. I love that feeling when a song starts and you get that little flip within your heart, like a tiny skateboarder has just pulled off an awesome trick off the wall of your right ventricle with all his other little, cardiac-dwelling skater friends cheering him on. That swathe of warmth and familiarity that just the mere first sound can bring, is something impossible to articulate in words, so you can imagine how much better it gets after just one chord. Then come the instruments, each contributing their part to creating the beauty of texture and structure. Bass is reliable, it provides a foundation for chords and supports the melody and would probably make a great therapist if it had opposable thumbs to write on a clipboard. Drums are the hard workers, they push through every adversity and hold to their tempo. Every wrong note, every voice crack, every wrong tuning, the drums are there to carry on and for that I appreciate them more than they probably understand. Piano is next, the emotional one of the group. It understands when to be soft and when to be loud and unlike a terrible lighting equipment robber, it knows when to take the spotlight. Guitars have talent, they can do so many cool things that I would not be surprised if the other instruments were jealous. They can play rhythm, they can play chords, they can be electric or acoustic…
+
+… and they can play really super duper fast.
+
+Yet their biggest strength and music's most obvious and beautiful feature is melody. Melodies can be gorgeously expressive and soar like a panoramic opening shot of a city in an action movie, or they can stay dark and moody and lurk in the shadows like the villain of the aforementioned action movie. It is this versatility that makes it so special, no matter the situation, the mood or the feeling, melody can express it and has the unbelievable talent of inciting emotion. This is why I want to be a musician, to understand how sound, little imperceptible waves, can cause deep emotional responses and become deeply ingrained in someone's memory is powerful to me and it is a power I wish to understand and wield.
+
+Music's beauty does not stop with its melody however. Songs are the 1500 piece puzzle of King's Cross that has been gathering dust in a cupboard for ten years, they take effort that many would never expend to make sure every piece is working harmoniously to create an experience. Rhythm is infectious, it can make even the stiffest among us want to move. Structure is crucial, music through all its complexity always maintains a sense of repetition and a catchy chorus can be more impossible to get rid of than the smile brought about by finding the cold side of your pillow. Lyrics could have their own paragraph, they can reach you on a deeper level. They can make you feel seen, make you laugh, make you cry, make you cringe so hard that you subsequently stop crying and then do it all over again. This for me is music's most incredible factor outside of all the selfish reasons I love it. It is for everyone and is not afraid to change and develop to suit the ear of anybody in its vicinity. To get to live in a world with music and be as closely acquainted with it as I am, is a privilege I don't think I can ever repay.
+
+I love music…
+
+I love music?
+
+I love her. I could not exist without her in my life. I could give a million reasons why but since I only have these lines and you have important things to do, let me try and describe her to you. I love that feeling when I see her and I get that little flip within my heart, like a tiny skateboarder has just pulled off an awesome trick off the wall of my right ventricle with all his other little, cardiac-dwelling skater friends cheering him on. That swathe of warmth and familiarity that just the mere first sight can bring, is something impossible to articulate in words, so you can imagine how much better it gets after more than one conversation. Then comes her personality, each part contributing to creating the beauty of her soul and character. She is reliable, she provides a foundation for me to talk to and supports me without question and would probably make a great therapist if she did not have far more ambitious dreams. She is a hard worker, she pushes through every adversity and holds to her tempo. Every rude customer, every setback, every disappointment she carries on and for that I appreciate her more than she probably understands. Her kindness comes next. She understands when to be soft and when to be loud and like an amazing lighting equipment robber, she knows how to deal with me when I find myself under a spotlight. She has talent, she can do so many cool things that I would not be surprised if the other people were jealous. She is smart, she is creative, she is funny…
+
+…and she is the best damn dictator the world is ever going to see.
+
+Yet her qualities don't stop there and her most obvious and beautiful feature is her face. Her face can be gorgeously expressive and sunkissed like a panoramic opening shot of a city in an action movie, or it can be smiling gleefully as she insults me like the villain of the aforementioned action movie and yet still be just as drop dead beautiful. It is this versatility that makes it so special, no matter the situation, the mood or the feeling, her face can express it and she has the unbelievable talent of inciting emotion. This is why I want to be with her, to be a part of how her face, the more I look at it, can cause me to fall in love again and again and become deeply ingrained in my memory. It is powerful to me and it is a power I wish to understand and be acquainted with.
+
+Her beauty does not stop with her face however. She is a puzzle of infinite pieces, every single part working harmoniously to create the most gorgeous girl I have ever seen. The way she moves is infectious, it can make even the stiffest among us want to attempt to Milly Rock. Her body is perfect, the image of her can be more impossible to get rid of than the smile brought about by finding the cold side of your pillow. Her voice and the things she says could have their own paragraph, they reach me on a deeper level. She can make me feel seen, make me laugh, make me cry, make me feel good about myself or make me question how I have ended up in this situation. This for me is her most incredible factor outside of all the selfish reasons I love her. She is not afraid to change and develop to suit anybody in her vicinity. To get to live in a world with her and be as close as I am with her, is a privilege I don't think I can ever repay.
+
+I love her…` }
+    ]
+  },
+  {
+    name:"Hannah Farid", initials:"H", photo:"", slug:"hannah-farid",
+    intro:"[ A short introduction to Hannah. ]",
+    pieces:[
+      { title:"Where Am I From?", kind:"Poem", type:"poem", slug:"where-am-i-from", text:
+`Where am I from?
+Is it a person? A destination? A place?
+Or is where I'm from written plainly on my face?
+The markings of my childhood remain
+smiles born from laughter, the lines they became.
+Or perhaps it lives behind my eyes?
+The creases left from when I cried,
+or from when my expressive brows collide.
+Is it visible in my smile?
+The gap in my teeth, there since I was small,
+the same smile carried through it all.
+And will it show one day in my wrinkles?
+Every expression forever pressed into lines,
+each memory etched into their designs.
+My face is where I'm from.
+It shifts and stretches as I grow
+a map of everywhere I've been,
+everything I've felt,
+and every place I've yet to go.` }
+    ]
+  }
+];
+
+/* ----------  helpers  ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function bodyHTML(p){
+  if(p.type==="prose"){
+    return p.text.trim().split(/\n\s*\n/).map(par=>`<p>${esc(par.trim())}</p>`).join("");
+  }
+  return p.text.replace(/^\n+|\n+$/g,"").split("\n")
+    .map(l => l.trim()==="" ? '<div class="gap"></div>' : `<div class="ln">${esc(l)}</div>`).join("");
+}
+
+/* flatten pieces for the contents list and the router */
+const allPieces = [];
+writers.forEach(w => w.pieces.forEach(p => allPieces.push(Object.assign({author:w.name}, p))));
+
+/* ----------  rendering  ---------- */
+function renderTOC(){
+  $("#toc").innerHTML = allPieces.map((p,i)=>{
+    const n = String(i+1).padStart(2,"0");
+    return `<li><a href="#/piece/${p.slug}">
+      <span class="num">${n}</span>
+      <span class="ttl">${esc(p.title)}</span>
+      <span class="by">${esc(p.author)}</span>
+    </a></li>`;
+  }).join("");
+}
+function renderEntries(){
+  $("#entries").innerHTML = writers.map(w=>{
+    const face = w.photo ? `<img src="${w.photo}" alt="${w.name}">` : w.initials;
+    const pieces = w.pieces.map(p => `
+      <div class="piece">
+        <span class="kind">${p.kind}</span>
+        <p class="ptitle">${esc(p.title)}</p>
+        ${bodyHTML(p)}
+        <a class="open" href="#/piece/${p.slug}">Read on its own page →</a>
+      </div>`).join("");
+    return `<article class="entry" id="w-${w.slug}">
+      <div class="entry-head"><div class="avatar">${face}</div><h2>${w.name}</h2></div>
+      ${pieces}
+    </article>`;
+  }).join("");
+}
+function renderPiece(slug){
+  const p = allPieces.find(x=>x.slug===slug);
+  if(!p){ location.hash = "#/writers"; return; }
+  $("#article").innerHTML = `
+    <p class="kicker">${p.kind} · ${esc(p.author)}</p>
+    <h1>${esc(p.title)}</h1>
+    <p class="byline">${esc(p.author)}</p>
+    ${bodyHTML(p)}
+    <p class="end">— end —</p>`;
+}
+
+/* ----------  router  ---------- */
+const views = ["home","writers","piece","award"];
+function show(id){ views.forEach(v=>$("#"+v).classList.toggle("active", v===id)); window.scrollTo({top:0,behavior:"auto"}); }
+function setActiveNav(r){ document.querySelectorAll(".nav-links a").forEach(a=>a.classList.toggle("active", a.dataset.route===r)); }
+function route(){
+  const hash = location.hash.replace(/^#\/?/,"");
+  const [seg, slug] = hash.split("/");
+  if(seg==="writers"){ show("writers"); setActiveNav("writers"); }
+  else if(seg==="piece" && slug){ renderPiece(slug); show("piece"); setActiveNav("writers"); }
+  else if(seg==="award"){ show("award"); setActiveNav("award"); }
+  else { show("home"); setActiveNav(""); }
+  $("#navlinks").classList.remove("open");
+  $(".menu-btn").setAttribute("aria-expanded","false");
+}
+$(".menu-btn").addEventListener("click", e=>{
+  const open = $("#navlinks").classList.toggle("open");
+  e.currentTarget.setAttribute("aria-expanded", String(open));
+});
+window.addEventListener("hashchange", route);
+renderTOC(); renderEntries(); route();
+</script>
+</body>
+</html>
